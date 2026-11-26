@@ -112,4 +112,44 @@ export const PROJECTS: Project[] = [
     techStack: [],
     featured: true,
   },
+  {
+    id: "ssl-monitor",
+    title: "SSL Monitor",
+    tagline:
+      "Know before certificates fail — a monitoring service with a dashboard, API, worker, and an MCP server for AI agents.",
+    category: "Full-Stack",
+    image: "/projects/ssl-monitor.jpg",
+    problem:
+      "Expired TLS certificates take production sites down with no warning, and tracking renewal dates across more than a handful of domains in a spreadsheet or calendar reminder doesn't scale.",
+    solution:
+      "Built as a shared domain/SSL core used identically by a REST API, an authenticated web dashboard, an independent background monitoring worker, and an authenticated MCP server — so the same validated certificate-checking logic runs whether a human is looking at the dashboard or an AI agent is querying it through MCP, with no duplicated business logic between interfaces. In active development (roughly 70% through the planned roadmap): the authenticated dashboard, check history, alerting, and the nine-tool MCP surface are built; production deployment is the next phase.",
+    features: [
+      "Security-first domain core — SSRF-safe DNS resolution and TLS inspection, Argon2id password hashing, and short-lived JWTs, applied the same way across every interface rather than per-endpoint.",
+      "An authenticated MCP server (nine tools) lets AI agents query certificate status and alerts directly, with per-user scoped API keys instead of one shared key.",
+      "An interactive 3D Earth visualization on the dashboard, with a reduced-motion mode and a WebGL fallback for accessibility.",
+    ],
+    techStack: ["React", "Vite", "TypeScript", "Node.js", "Fastify", "PostgreSQL", "MCP SDK"],
+    github: "https://github.com/Dhruv481821/SSL-Monitor",
+    featured: true,
+  },
+  {
+    id: "dodo-agency",
+    title: "Dodo — Independent Web Studio",
+    tagline:
+      "My freelance studio: websites, apps and software built directly for small-business clients.",
+    category: "Web Studio",
+    image: "/projects/dodo-agency.jpg",
+    problem:
+      "Small businesses that want a real website or web app usually have to choose between expensive agencies and freelancers who disappear after the first draft, with no direct line to the person actually building the product.",
+    solution:
+      "Started Dodo as a one-person studio to offer custom websites, apps, and software directly to clients — design, build, and ongoing maintenance handled by me, with direct contact and quotes scoped to what the client actually needs rather than a fixed package. The studio site itself is a real production app: inquiries are validated server-side and saved to a Supabase/Postgres database (rate-limited, with a honeypot field and same-origin checks), and the Work section only shows real screenshots of real projects — no invented clients, testimonials, or stats.",
+    features: [
+      "Server-validated inquiry form backed by Supabase/Postgres, with per-IP rate limiting and spam protection — not a fake 'message sent' confirmation.",
+      "Brand, contact details, and social links are fully configurable through environment variables, so the same codebase can be re-themed for a different studio name without code changes.",
+      "WhatsApp and email contact options open with a prefilled draft message rather than silently submitting anything on the visitor's behalf.",
+    ],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vercel"],
+    demo: "https://dodo-agency-website.vercel.app",
+    featured: true,
+  },
 ];
