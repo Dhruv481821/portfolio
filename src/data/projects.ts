@@ -2,6 +2,26 @@ import type { Project } from "@/types";
 
 export const PROJECTS: Project[] = [
   {
+    id: "seema-enterprises",
+    title: "Seema Enterprises",
+    tagline:
+      "A client e-commerce catalogue with WhatsApp ordering and a self-managed admin area — built and handed over as a freelancer.",
+    category: "Client Work",
+    image: "/projects/seema-enterprises.jpg",
+    problem:
+      "Seema Enterprises sells electronics, home and fashion products at wholesale prices and needed an online storefront where customers can browse the catalogue and place orders through WhatsApp, which is how their buyers already prefer to talk — plus a way for the owner to manage products without calling a developer for every change.",
+    solution:
+      "Designed and built the storefront end to end under my studio, Dodo: a product catalogue with category browsing, search by product name or code, cart and wishlist, and one-tap WhatsApp ordering for retail and bulk enquiries, backed by Supabase with an admin sign-in so the client manages products herself. The site was handed over to the client, and I continue to make changes to it as she asks.",
+    features: [
+      "WhatsApp-first ordering — customers can send an order or a bulk/wholesale enquiry straight from the site, matching how the business already takes orders.",
+      "Catalogue built for browsing — shop categories, New Arrivals and Deals pages, and search that works on product names and product codes.",
+      "Admin sign-in for the owner to manage the catalogue herself, with ongoing changes handled by me after handover.",
+    ],
+    techStack: ["Next.js", "React", "Supabase"],
+    demo: "https://seemaenterprises.net/",
+    featured: true,
+  },
+  {
     id: "internship-tracker",
     title: "Internship Application Tracker",
     tagline:
