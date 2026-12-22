@@ -20,12 +20,6 @@ export function useActiveSection(sectionIds: string[], rootMargin = "-45% 0px -5
   const ids = useMemo(() => key.split(",").filter(Boolean), [key]);
 
   useEffect(() => {
-    const elements = ids
-      .map((id) => document.querySelector(id))
-      .filter((el): el is Element => el !== null);
-
-    if (elements.length === 0) return;
-
     const observer = new IntersectionObserver(
       (entries) => {
         // Pick the entry closest to the top of the band rather than whichever
@@ -41,8 +35,32 @@ export function useActiveSection(sectionIds: string[], rootMargin = "-45% 0px -5
       { rootMargin, threshold: 0 }
     );
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    /**
+     * Most sections are lazy-loaded, so they do not exist in the DOM when this
+     * effect first runs. Querying once left only the eagerly-rendered sections
+     * observed, and the active link stayed stuck on "About" for the rest of the
+     * page. Instead, observe whatever exists now and keep picking up sections
+     * as they mount.
+     */
+    const observed = new Set<Element>();
+    function observeNew() {
+      for (const id of ids) {
+        const el = document.querySelector(id);
+        if (el && !observed.has(el)) {
+          observed.add(el);
+          observer.observe(el);
+        }
+      }
+    }
+    observeNew();
+
+    const mutations = new MutationObserver(observeNew);
+    mutations.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [ids, rootMargin]);
 
   return activeId;

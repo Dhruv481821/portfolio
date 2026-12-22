@@ -132,39 +132,45 @@ export const CODING_PROFILES: CodingProfile[] = [
 
 export const SERVICES: Service[] = [
   {
-    id: "frontend-dev",
-    title: "Frontend Development",
-    description: "Responsive, accessible interfaces built with HTML, CSS, JavaScript, and React.",
+    id: "ai-automation",
+    title: "AI Automation",
+    description:
+      "Workflows and agents that handle repetitive work such as replies, data entry and reports, built with n8n, LLM APIs and guardrails so a human stays in control.",
+    icon: "bot",
+  },
+  {
+    id: "business-websites",
+    title: "Websites for Small Businesses",
+    description:
+      "Fast, mobile-friendly sites and online catalogues, with WhatsApp ordering and an admin area you can manage yourself.",
     icon: "layout",
   },
   {
-    id: "react-dev",
-    title: "React Development",
-    description: "Component-driven UIs with clean state management and reusable architecture.",
+    id: "web-apps",
+    title: "Full-Stack Web Apps",
+    description:
+      "React and Next.js front ends with Node.js or Java back ends and PostgreSQL or MySQL, from schema to deployment.",
     icon: "component",
   },
   {
     id: "api-integration",
-    title: "API Integration",
-    description: "Connecting front ends to REST APIs with the Fetch API, including error handling.",
+    title: "API and Database Design",
+    description:
+      "Clean REST APIs, validated inputs and well-modelled data, plus third-party integrations such as payments, email and Google services.",
     icon: "plug",
   },
   {
-    id: "backend-basics",
-    title: "Backend Fundamentals",
-    description: "REST API design in core Java with JDBC and MySQL, from schema to endpoint.",
-    icon: "server",
-  },
-  {
-    id: "responsive-web",
-    title: "Responsive Websites",
-    description: "Layouts that hold up cleanly from 320px mobile screens to 4K displays.",
+    id: "maintenance",
+    title: "Changes and Ongoing Support",
+    description:
+      "After handover I keep making updates, fixes and new pages as your business changes.",
     icon: "smartphone",
   },
   {
     id: "perf-optimization",
-    title: "Performance Optimization",
-    description: "Lazy loading, code splitting, and image optimization for fast-loading pages.",
+    title: "Speed and Deployment",
+    description:
+      "Lazy loading, image optimization and Vercel deployments so pages load quickly and stay online.",
     icon: "zap",
   },
 ];

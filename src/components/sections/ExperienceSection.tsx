@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Briefcase, Code2, ExternalLink, Trophy, Users } from "lucide-react";
+import { Briefcase, Code2, ExternalLink, Trophy } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { ACHIEVEMENTS } from "@/data/profile-data";
@@ -37,14 +37,6 @@ const MILESTONES: {
     detail: a.detail,
     fileUrl: a.fileUrl,
   })),
-  {
-    icon: Users,
-    title: "Open to Software Developer & AI Automation roles",
-    org: "Currently searching",
-    date: "Now",
-    detail:
-      "Looking for a fresher role in software or web development, or AI automation, where I can contribute to production code alongside an engineering team.",
-  },
 ];
 
 export function ExperienceSection() {
@@ -53,8 +45,8 @@ export function ExperienceSection() {
       <div className="section-container">
         <SectionHeading
           eyebrow="Experience"
-          title="Client work, shipped products, and a clear target"
-          description="Freelance client work, projects I built end to end, and a hackathon, as I look for my first full-time developer role."
+          title="Client work, shipped products, and a hackathon"
+          description="Freelance work for a real client, projects I built end to end, and team competition experience."
         />
 
         <motion.div
@@ -62,7 +54,7 @@ export function ExperienceSection() {
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
-          className="grid gap-6 md:grid-cols-2"
+          className="grid gap-6 md:grid-cols-3"
         >
           {MILESTONES.map((m) => (
             <motion.div key={m.title} variants={fadeUp}>

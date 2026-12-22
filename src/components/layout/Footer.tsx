@@ -1,5 +1,6 @@
 import { ArrowUp, Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
 import { PROFILE } from "@/constants/profile";
 import { NAV_LINKS } from "@/constants/navigation";
 import { scrollToId } from "@/utils/scroll";
@@ -64,6 +65,15 @@ export function Footer() {
                 className="rounded-full glass p-2.5 text-[var(--color-muted)] transition-colors hover:text-[var(--color-electric)]"
               >
                 <FaLinkedin size={17} />
+              </a>
+              <a
+                href={PROFILE.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LeetCode"
+                className="rounded-full glass p-2.5 text-[var(--color-muted)] transition-colors hover:text-[var(--color-electric)]"
+              >
+                <SiLeetcode size={17} />
               </a>
               <a
                 href={`mailto:${PROFILE.email}`}

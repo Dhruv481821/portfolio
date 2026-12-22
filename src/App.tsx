@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { HelmetProvider } from "react-helmet-async";
+import { Analytics } from "@vercel/analytics/react";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { useLenis } from "@/hooks/useLenis";
 import { LoadingScreen } from "@/components/shared/LoadingScreen";
@@ -17,11 +18,6 @@ const SkillsSection = lazy(() =>
 );
 const ProjectsSection = lazy(() =>
   import("@/components/sections/ProjectsSection").then((m) => ({ default: m.ProjectsSection }))
-);
-const SqlPlaygroundSection = lazy(() =>
-  import("@/components/sections/SqlPlaygroundSection").then((m) => ({
-    default: m.SqlPlaygroundSection,
-  }))
 );
 const ExperienceSection = lazy(() =>
   import("@/components/sections/ExperienceSection").then((m) => ({
@@ -91,9 +87,6 @@ function App() {
             <ProjectsSection />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
-            <SqlPlaygroundSection />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
             <ExperienceSection />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
@@ -117,6 +110,8 @@ function App() {
           </Suspense>
         </main>
         <Footer />
+        {/* Visit stats: enable Analytics for this project in the Vercel dashboard. */}
+        <Analytics />
       </ThemeProvider>
     </HelmetProvider>
   );

@@ -9,8 +9,13 @@ import { CERTIFICATES } from "@/data/profile-data";
 import type { Certificate } from "@/types";
 import { fadeUp, staggerContainer, viewportOnce } from "@/animations/variants";
 
+/** Certificates are listed newest-first in data; only these show until expanded. */
+const FEATURED_COUNT = 3;
+
 export function CertificatesSection() {
   const [selected, setSelected] = useState<Certificate | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? CERTIFICATES : CERTIFICATES.slice(0, FEATURED_COUNT);
 
   return (
     <section id="certificates" className="relative py-24 md:py-32">
@@ -28,7 +33,7 @@ export function CertificatesSection() {
           viewport={viewportOnce}
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {CERTIFICATES.map((cert) => (
+          {visible.map((cert) => (
             <motion.button
               key={cert.id}
               variants={fadeUp}
@@ -51,6 +56,17 @@ export function CertificatesSection() {
             </motion.button>
           ))}
         </motion.div>
+
+        {!showAll && CERTIFICATES.length > FEATURED_COUNT && (
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={() => setShowAll(true)}
+              className="rounded-full glass glass-hover px-6 py-3 text-sm font-medium"
+            >
+              Show all {CERTIFICATES.length} certificates
+            </button>
+          </div>
+        )}
       </div>
 
       <Modal isOpen={!!selected} onClose={() => setSelected(null)} labelledBy="cert-modal-title">
@@ -78,7 +94,7 @@ export function CertificatesSection() {
                 href={selected.fileUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-5 py-2.5 text-sm font-medium text-[var(--color-on-accent)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--color-electric)] px-5 py-2.5 text-sm font-medium text-[var(--color-on-accent)]"
               >
                 View certificate
                 <ExternalLink size={15} />

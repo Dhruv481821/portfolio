@@ -86,7 +86,11 @@ export function HeroSection() {
           transition={{ duration: 0.35, delay: 0.2 }}
           className="mt-8 flex flex-wrap justify-center gap-3"
         >
+          <Button icon={<ArrowRight size={16} />} onClick={() => scrollToId("#contact")}>
+            Contact Me
+          </Button>
           <Button
+            variant="secondary"
             icon={<Download size={16} />}
             iconPosition="left"
             onClick={() => {
@@ -98,11 +102,7 @@ export function HeroSection() {
           >
             Download Resume
           </Button>
-          <Button
-            variant="secondary"
-            icon={<ArrowRight size={16} />}
-            onClick={() => scrollToId("#projects")}
-          >
+          <Button variant="ghost" onClick={() => scrollToId("#projects")}>
             View Projects
           </Button>
         </motion.div>
