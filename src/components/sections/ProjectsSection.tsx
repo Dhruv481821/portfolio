@@ -7,10 +7,14 @@ import { PROJECTS } from "@/data/projects";
 import type { Project } from "@/types";
 import { cn } from "@/utils/cn";
 
+/** Projects are ordered best-first in data/projects.ts; only these show by default. */
+const FEATURED_COUNT = 6;
+
 export function ProjectsSection() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("All");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
 
   const categories = useMemo(
     () => ["All", ...Array.from(new Set(PROJECTS.map((p) => p.category)))],
@@ -27,6 +31,10 @@ export function ProjectsSection() {
       return matchesCategory && matchesQuery;
     });
   }, [query, category]);
+
+  const isFiltering = category !== "All" || query.trim() !== "";
+  const visible = isFiltering || showAll ? filtered : filtered.slice(0, FEATURED_COUNT);
+  const hiddenCount = filtered.length - visible.length;
 
   return (
     <section id="projects" className="relative py-24 md:py-32">
@@ -46,7 +54,7 @@ export function ProjectsSection() {
                 className={cn(
                   "rounded-full px-4 py-2 text-sm font-medium transition-colors",
                   category === cat
-                    ? "bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] text-[var(--color-on-accent)]"
+                    ? "bg-[var(--color-electric)] text-[var(--color-on-accent)]"
                     : "glass text-[var(--color-muted)] hover:text-[var(--color-text)]"
                 )}
               >
@@ -80,10 +88,21 @@ export function ProjectsSection() {
            */
           className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
-          {filtered.map((project) => (
+          {visible.map((project) => (
             <ProjectCard key={project.id} project={project} onOpen={setSelected} />
           ))}
         </div>
+
+        {hiddenCount > 0 && (
+          <div className="mt-10 flex justify-center">
+            <button
+              onClick={() => setShowAll(true)}
+              className="rounded-full glass glass-hover px-6 py-3 text-sm font-medium"
+            >
+              Show all {filtered.length} projects
+            </button>
+          </div>
+        )}
 
         {filtered.length === 0 && (
           <p className="py-12 text-center text-[var(--color-muted)]">

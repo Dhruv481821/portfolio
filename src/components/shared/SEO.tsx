@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import { PROFILE } from "@/constants/profile";
 
-const SITE_URL = "https://dhruvsharma.dev"; // Replace with your deployed domain
+const SITE_URL = "https://portfolio-flax-theta-40.vercel.app"; // Update when a custom domain is added
 
 export function SEO({
   title = `${PROFILE.name} — ${PROFILE.role}`,
@@ -13,7 +13,7 @@ export function SEO({
   path?: string;
 }) {
   const url = `${SITE_URL}${path}`;
-  const ogImage = `${SITE_URL}/og-image.svg`;
+  const ogImage = `${SITE_URL}/og-image.png`;
 
   const structuredData = {
     "@context": "https://schema.org",

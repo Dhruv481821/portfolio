@@ -41,11 +41,6 @@ const EducationSection = lazy(() =>
 const GitHubSection = lazy(() =>
   import("@/components/sections/GitHubSection").then((m) => ({ default: m.GitHubSection }))
 );
-const CodingProfilesSection = lazy(() =>
-  import("@/components/sections/CodingProfilesSection").then((m) => ({
-    default: m.CodingProfilesSection,
-  }))
-);
 const ServicesSection = lazy(() =>
   import("@/components/sections/ServicesSection").then((m) => ({ default: m.ServicesSection }))
 );
@@ -109,9 +104,6 @@ function App() {
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <GitHubSection />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <CodingProfilesSection />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <ServicesSection />

@@ -7,6 +7,21 @@ import { GlassCard } from "@/components/ui/GlassCard";
 import { Button } from "@/components/ui/Button";
 import { PROFILE } from "@/constants/profile";
 import { SOCIAL_LINKS } from "@/constants/navigation";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode } from "react-icons/si";
+
+function SocialIcon({ name }: { name: string }) {
+  switch (name) {
+    case "github":
+      return <FaGithub size={18} aria-hidden="true" />;
+    case "linkedin":
+      return <FaLinkedin size={18} aria-hidden="true" />;
+    case "leetcode":
+      return <SiLeetcode size={18} aria-hidden="true" />;
+    default:
+      return <Mail size={18} aria-hidden="true" />;
+  }
+}
 
 interface FormState {
   name: string;
@@ -128,7 +143,7 @@ export function ContactSection() {
                   aria-label={s.label}
                   className="rounded-full glass p-3 text-[var(--color-muted)] transition-colors hover:text-[var(--color-electric)]"
                 >
-                  <span className="text-xs font-mono">{s.label[0]}</span>
+                  <SocialIcon name={s.icon} />
                 </a>
               ))}
             </div>

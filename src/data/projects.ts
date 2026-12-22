@@ -2,6 +2,26 @@ import type { Project } from "@/types";
 
 export const PROJECTS: Project[] = [
   {
+    id: "ultron",
+    title: "ULTRON",
+    tagline:
+      "A local-first AI agent platform where every action passes a policy gateway, an approval step, and a tamper-evident audit log.",
+    category: "AI Tool",
+    image: "/projects/ultron.jpg",
+    problem:
+      "Most AI agents can run shell commands, send email, or write files with nothing between the model's decision and the action — and no trustworthy record of what actually happened.",
+    solution:
+      "Built a fail-closed policy gateway that sorts every tool into four risk tiers, from read-only to blocked. High-risk actions such as shell commands, email, and file writes need a single-use approval token from the owner. Every action is written to an append-only SQLite audit log protected by triggers and an HMAC-SHA256 hash chain, with a standalone CLI verifier that detects any edited record.",
+    features: [
+      "Fail-closed security model: loopback-only API, per-install token auth, schema validation on every tool call, and an emergency kill switch.",
+      "A TypeScript monorepo of 60K+ lines (Fastify API, React 19 web app, shared Zod contracts) with Gmail and Calendar integrations and scheduled automation.",
+      "LLM adapters for Ollama, Gemini, Claude, and OpenAI; 1,000+ automated tests and 37 architecture decision records (ADRs).",
+    ],
+    techStack: ["TypeScript", "Node.js", "Fastify", "React 19", "SQLite", "Zod", "Vitest"],
+    github: "https://github.com/Dhruv481821/ultron",
+    featured: true,
+  },
+  {
     id: "foxpet-ai",
     title: "FoxPet AI",
     tagline:
@@ -44,6 +64,26 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    id: "seema-enterprises",
+    title: "Seema Enterprises",
+    tagline:
+      "A client e-commerce catalogue with WhatsApp ordering and a self-managed admin area — built and handed over as a freelancer.",
+    category: "Client Work",
+    image: "/projects/seema-enterprises.jpg",
+    problem:
+      "Seema Enterprises sells electronics, home and fashion products at wholesale prices and needed an online storefront where customers can browse the catalogue and place orders through WhatsApp, which is how their buyers already prefer to talk — plus a way for the owner to manage products without calling a developer for every change.",
+    solution:
+      "Designed and built the storefront end to end under my studio, Dodo: a product catalogue with category browsing, search by product name or code, cart and wishlist, and one-tap WhatsApp ordering for retail and bulk enquiries, backed by Supabase with an admin sign-in so the client manages products herself. The site was handed over to the client, and I continue to make changes to it as she asks.",
+    features: [
+      "WhatsApp-first ordering — customers can send an order or a bulk/wholesale enquiry straight from the site, matching how the business already takes orders.",
+      "Catalogue built for browsing — shop categories, New Arrivals and Deals pages, and search that works on product names and product codes.",
+      "Admin sign-in for the owner to manage the catalogue herself, with ongoing changes handled by me after handover.",
+    ],
+    techStack: ["Next.js", "React", "Supabase"],
+    demo: "https://seemaenterprises.net/",
+    featured: true,
+  },
+  {
     id: "dresher",
     title: "Dresher",
     tagline:
@@ -81,26 +121,6 @@ export const PROJECTS: Project[] = [
     ],
     techStack: ["React", "Node.js", "Vercel Functions", "Vercel Blob", "Google Sign-In"],
     demo: "https://bite-and-reel.vercel.app",
-    featured: true,
-  },
-  {
-    id: "seema-enterprises",
-    title: "Seema Enterprises",
-    tagline:
-      "A client e-commerce catalogue with WhatsApp ordering and a self-managed admin area — built and handed over as a freelancer.",
-    category: "Client Work",
-    image: "/projects/seema-enterprises.jpg",
-    problem:
-      "Seema Enterprises sells electronics, home and fashion products at wholesale prices and needed an online storefront where customers can browse the catalogue and place orders through WhatsApp, which is how their buyers already prefer to talk — plus a way for the owner to manage products without calling a developer for every change.",
-    solution:
-      "Designed and built the storefront end to end under my studio, Dodo: a product catalogue with category browsing, search by product name or code, cart and wishlist, and one-tap WhatsApp ordering for retail and bulk enquiries, backed by Supabase with an admin sign-in so the client manages products herself. The site was handed over to the client, and I continue to make changes to it as she asks.",
-    features: [
-      "WhatsApp-first ordering — customers can send an order or a bulk/wholesale enquiry straight from the site, matching how the business already takes orders.",
-      "Catalogue built for browsing — shop categories, New Arrivals and Deals pages, and search that works on product names and product codes.",
-      "Admin sign-in for the owner to manage the catalogue herself, with ongoing changes handled by me after handover.",
-    ],
-    techStack: ["Next.js", "React", "Supabase"],
-    demo: "https://seemaenterprises.net/",
     featured: true,
   },
   {
@@ -194,26 +214,6 @@ export const PROJECTS: Project[] = [
       "Google Gemini",
     ],
     github: "https://github.com/Dhruv481821/DEVTRACK-AI",
-    featured: true,
-  },
-  {
-    id: "ultron",
-    title: "ULTRON",
-    tagline:
-      "A local-first AI agent platform where every action passes a policy gateway, an approval step, and a tamper-evident audit log.",
-    category: "AI Tool",
-    image: "/projects/ultron.jpg",
-    problem:
-      "Most AI agents can run shell commands, send email, or write files with nothing between the model's decision and the action — and no trustworthy record of what actually happened.",
-    solution:
-      "Built a fail-closed policy gateway that sorts every tool into four risk tiers, from read-only to blocked. High-risk actions such as shell commands, email, and file writes need a single-use approval token from the owner. Every action is written to an append-only SQLite audit log protected by triggers and an HMAC-SHA256 hash chain, with a standalone CLI verifier that detects any edited record.",
-    features: [
-      "Fail-closed security model: loopback-only API, per-install token auth, schema validation on every tool call, and an emergency kill switch.",
-      "A TypeScript monorepo of 60K+ lines (Fastify API, React 19 web app, shared Zod contracts) with Gmail and Calendar integrations and scheduled automation.",
-      "LLM adapters for Ollama, Gemini, Claude, and OpenAI; 1,000+ automated tests and 37 architecture decision records (ADRs).",
-    ],
-    techStack: ["TypeScript", "Node.js", "Fastify", "React 19", "SQLite", "Zod", "Vitest"],
-    github: "https://github.com/Dhruv481821/ultron",
     featured: true,
   },
   {

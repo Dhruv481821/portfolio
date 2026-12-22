@@ -1,4 +1,4 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { ArrowRight, Download, MapPin } from "lucide-react";
 import { PROFILE } from "@/constants/profile";
@@ -6,58 +6,6 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { scrollToId } from "@/utils/scroll";
 import { PROJECTS } from "@/data/projects";
-
-/**
- * The typewriter is its own memoized component on purpose.
- *
- * It re-renders roughly every 65ms, forever. When this state lived in
- * `HeroSection`, every one of those ticks re-rendered the entire hero subtree —
- * the schema-graph background, both floating cards, every button — around 15
- * times a second for the whole session. Isolating it means each tick now
- * touches exactly one text node.
- */
-const Typewriter = memo(function Typewriter({
-  words,
-  typingSpeed = 65,
-  pause = 1600,
-}: {
-  words: readonly string[];
-  typingSpeed?: number;
-  pause?: number;
-}) {
-  const [text, setText] = useState("");
-  const [wordIndex, setWordIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = words[wordIndex % words.length];
-    let timeout: number;
-
-    if (!deleting && text === current) {
-      timeout = window.setTimeout(() => setDeleting(true), pause);
-    } else if (deleting && text === "") {
-      setDeleting(false);
-      setWordIndex((i) => i + 1);
-    } else {
-      timeout = window.setTimeout(
-        () => {
-          setText((prev) =>
-            deleting ? prev.slice(0, -1) : current.slice(0, prev.length + 1)
-          );
-        },
-        deleting ? typingSpeed / 2 : typingSpeed
-      );
-    }
-    return () => window.clearTimeout(timeout);
-  }, [text, deleting, wordIndex, words, typingSpeed, pause]);
-
-  return (
-    <>
-      {text}
-      <span className="ml-0.5 inline-block h-5 w-[2px] translate-y-0.5 animate-pulse bg-[var(--color-cyan)]" />
-    </>
-  );
-});
 
 const HERO_PROJECT_IDS = ["ultron", "seema-enterprises", "foxpet-ai"] as const;
 
@@ -109,35 +57,25 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.05 }}
-          className="mt-7 max-w-4xl font-[var(--font-display)] text-5xl font-bold leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-8xl"
+          className="mt-7 font-[var(--font-display)] text-6xl font-bold leading-[1.02] tracking-tight sm:text-7xl lg:text-8xl"
         >
-          Code that feels <span className="gradient-text">alive</span>
+          {PROFILE.name}
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.1 }}
-          className="mt-5 text-lg font-semibold sm:text-xl"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, delay: 0.1 }}
+          className="mt-4 max-w-3xl font-[var(--font-display)] text-2xl font-semibold leading-snug text-balance text-[var(--color-electric)] sm:text-3xl lg:text-4xl"
         >
-          {PROFILE.name}
+          {PROFILE.role}
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3, delay: 0.1 }}
-          className="mt-2 h-8 font-[var(--font-mono)] text-base text-[var(--color-cyan)] sm:text-lg"
-          aria-live="polite"
-        >
-          <Typewriter words={PROFILE.roles} />
-        </motion.div>
 
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, delay: 0.15 }}
-          className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--color-muted)] sm:text-lg"
+          className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--color-muted)] sm:text-lg"
         >
           {PROFILE.tagline}
         </motion.p>

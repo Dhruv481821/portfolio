@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dhruvsharma.dev/sitemap.xml
+Sitemap: https://portfolio-flax-theta-40.vercel.app/sitemap.xml
