@@ -44,6 +44,46 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    id: "dresher",
+    title: "Dresher",
+    tagline:
+      "An AI wardrobe stylist: scan your clothes, get outfit combinations by occasion, and plan what to pack for a trip.",
+    category: "AI Tool",
+    image: "/projects/dresher.jpg",
+    problem:
+      "Most people own plenty of clothes and still stand in front of the wardrobe with nothing to wear, and packing for a trip means guessing which pieces work together.",
+    solution:
+      "Built a styling app where you photograph a garment and the app removes the background, estimates its colour, and builds a digital wardrobe. Outfit matching ranks combinations by occasion and penalises clashing accent colours, with a trip planner, a \"Should I Buy This?\" check, and weather-aware suggestions. Privacy is a design choice: wardrobe photos and tags stay in the browser's IndexedDB, optional local profiles encrypt records with a password, and the hosted build runs the vision models in the browser through ONNX Runtime Web so no photo is uploaded.",
+    features: [
+      "AI Scan: background removal and CLIP-based scoring of labels and occasions, running on-device instead of on a server.",
+      "Outfit engine with Women and Men wardrobes, occasion filters, shuffle, and saved looks with a travel checklist.",
+      "Local-first storage with optional password-encrypted profiles; includes an Android shell and automated tests.",
+    ],
+    techStack: ["React 19", "Vite", "ONNX Runtime Web", "IndexedDB", "Python"],
+    demo: "https://dresher.vercel.app",
+    featured: true,
+  },
+  {
+    id: "bite-and-reel",
+    title: "Bite & Reel",
+    tagline:
+      "Decide what to cook tonight from your pantry, then pick a movie to match the mood.",
+    category: "Full-Stack",
+    image: "/projects/bite-and-reel.jpg",
+    problem:
+      "Dinner and movie night are usually two separate decisions made on two different apps, and the first one starts with the question of what is actually in the kitchen.",
+    solution:
+      "Built a web app that turns the ingredients you have into recipe picks and pairs the evening with a movie. The catalogue has hand-edited one-serving recipes with time estimates, a pantry view, and a movie-night section using JustWatch India availability data. Guests can use everything without signing up; signed-in profiles are stored in private Vercel Blob storage behind a Vercel Node.js function, with optional Google sign-in, owner and Sub Admin roles, and one active session per account.",
+    features: [
+      "Pantry-aware discovery with filters such as under 20 minutes, comfort, spicy, and light, plus search by recipe or ingredient.",
+      "Account system with role-based access, single active session per account, revision checks on saves, and rate limiting.",
+      "Automated tests for identity, storage, recipe, and kitchen logic; the README documents the limits of the current beta and what to migrate before scaling.",
+    ],
+    techStack: ["React", "Node.js", "Vercel Functions", "Vercel Blob", "Google Sign-In"],
+    demo: "https://bite-and-reel.vercel.app",
+    featured: true,
+  },
+  {
     id: "seema-enterprises",
     title: "Seema Enterprises",
     tagline:
