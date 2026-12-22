@@ -2,6 +2,48 @@ import type { Project } from "@/types";
 
 export const PROJECTS: Project[] = [
   {
+    id: "foxpet-ai",
+    title: "FoxPet AI",
+    tagline:
+      "A Windows desktop focus companion: an animated fox that understands your screen and reviews your day.",
+    category: "AI Tool",
+    image: "/projects/foxpet-ai.jpg",
+    problem:
+      "Manual timers and habit trackers only work if you remember to use them, so most people stop within a week and never learn where their focus time actually goes.",
+    solution:
+      "Built an always-on-top desktop app that captures the screen every 5 seconds, classifies the activity (coding, study, browsing and more) with Gemini Vision, and turns it into a daily AI summary, a goal scorecard, and a weekly report. Privacy is part of the design: capture is skipped for sensitive window titles, and screenshots sit in one isolated folder that is wiped after the daily summary. Packaged with an installer, auto-start, and a standalone .exe, plus a product website with download and pricing pages.",
+    features: [
+      "Zero-effort tracking: activity is classified automatically every 5 seconds, with focus analytics, a 10 PM voice summary, and Pomodoro-style deep-work sessions.",
+      "Privacy safeguards: automatic capture skip for sensitive windows, an isolated screenshot vault cleaned after each summary, and an offline voice fallback.",
+      "Unit-tested storage, scheduler, tracker, and vault modules.",
+    ],
+    techStack: ["Python", "PyQt6", "Gemini Vision API", "SQLite", "Next.js"],
+    github: "https://github.com/Dhruv481821/ai-desktop-pet",
+    demo: "https://foxdesk-ai.vercel.app",
+    featured: true,
+  },
+  {
+    id: "vibemate",
+    title: "VibeMate",
+    tagline:
+      "A verified companionship booking marketplace with KYC review, OTP check-in, and SOS alerts.",
+    category: "Full-Stack",
+    image: "/projects/vibemate.jpg",
+    problem:
+      "Meeting a stranger for company in public carries real trust and safety risks, and most booking apps leave identity checks and emergencies to chance.",
+    solution:
+      "Built a full-stack marketplace in which companions submit KYC for admin review, bookings are confirmed with an OTP check-in, chat is masked inside the app, and either side can raise an SOS alert. Access is role-based for guest, companion, and admin. Payments use a Razorpay webhook that verifies the HMAC-SHA256 signature with a timing-safe comparison.",
+    features: [
+      "17 REST API routes covering Google OAuth sign-in, KYC submission and review, bookings, masked chat, SOS alerts, and reviews.",
+      "Security basics done properly: sliding-window rate limiting, server-side validation of booking inputs, and role-based access control.",
+      "A relational schema for users, companion profiles, KYC, bookings, chat, and SOS, with an automated smoke-test script.",
+    ],
+    techStack: ["Next.js 16", "React 19", "TypeScript", "PostgreSQL (Neon)", "Razorpay"],
+    github: "https://github.com/Dhruv481821/vibemate",
+    demo: "https://vibemate-lemon.vercel.app",
+    featured: true,
+  },
+  {
     id: "seema-enterprises",
     title: "Seema Enterprises",
     tagline:
@@ -118,18 +160,20 @@ export const PROJECTS: Project[] = [
     id: "ultron",
     title: "ULTRON",
     tagline:
-      "A personal AI assistant that plans, organizes, researches, and automates in one interface.",
+      "A local-first AI agent platform where every action passes a policy gateway, an approval step, and a tamper-evident audit log.",
     category: "AI Tool",
     image: "/projects/ultron.jpg",
     problem:
-      "Getting real help from AI day-to-day usually means bouncing between separate chat, task, calendar, and automation tools — none of them sharing context with each other.",
+      "Most AI agents can run shell commands, send email, or write files with nothing between the model's decision and the action — and no trustworthy record of what actually happened.",
     solution:
-      "Built a single assistant interface combining chat, task and calendar management, notes, a knowledge base, and automations, with the assistant able to invoke web search, code execution, file handling, and memory directly inside a conversation instead of requiring separate tools.",
+      "Built a fail-closed policy gateway that sorts every tool into four risk tiers, from read-only to blocked. High-risk actions such as shell commands, email, and file writes need a single-use approval token from the owner. Every action is written to an append-only SQLite audit log protected by triggers and an HMAC-SHA256 hash chain, with a standalone CLI verifier that detects any edited record.",
     features: [
-      "Unified quick-tool actions (search, summarize, generate, code, analyze, automate) available directly from the assistant's home view.",
-      "Tracks its own multi-project context (this portfolio, DevTrack AI, and others) alongside personal tasks in one dashboard.",
+      "Fail-closed security model: loopback-only API, per-install token auth, schema validation on every tool call, and an emergency kill switch.",
+      "A TypeScript monorepo of 60K+ lines (Fastify API, React 19 web app, shared Zod contracts) with Gmail and Calendar integrations and scheduled automation.",
+      "LLM adapters for Ollama, Gemini, Claude, and OpenAI; 1,000+ automated tests and 37 architecture decision records (ADRs).",
     ],
-    techStack: [],
+    techStack: ["TypeScript", "Node.js", "Fastify", "React 19", "SQLite", "Zod", "Vitest"],
+    github: "https://github.com/Dhruv481821/ultron",
     featured: true,
   },
   {
