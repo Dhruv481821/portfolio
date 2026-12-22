@@ -2,18 +2,20 @@
 
 @theme {
   /* ---- Color tokens ---- */
-  --color-bg: #0a0e17;
-  --color-surface: #0f1420;
-  --color-surface-raised: #141a29;
-  --color-border: #232b3d;
-  --color-text: #f5f7fa;
-  --color-muted: #8b93a7;
-  --color-muted-dim: #5b6377;
+  --color-bg: #0f1512;
+  --color-surface: #18221d;
+  --color-surface-raised: #1d2a23;
+  --color-border: #2b3a31;
+  --color-text: #e6e8df;
+  --color-muted: #a1ada3;
+  --color-muted-dim: #7d8a80;
 
-  --color-electric: #4c7fff;
-  --color-electric-dim: #2f52b3;
-  --color-purple: #8b5cf6;
-  --color-cyan: #22d3ee;
+  --color-electric: #d3bf8a;
+  --color-electric-dim: #a8955f;
+  --color-purple: #d3bf8a;
+  --color-cyan: #d3bf8a;
+  /* Text on solid accent fills (buttons). */
+  --color-on-accent: #0f1512;
 
   /* ---- Typography ---- */
   --font-display: "Outfit", "Space Grotesk", "Inter", sans-serif;
@@ -52,6 +54,7 @@
   --color-electric-dim: #4f1fb0;
   --color-purple: #e0457b;
   --color-cyan: #0e7490;
+  --color-on-accent: #ffffff;
   --glass-opacity: 85%;
   --blob-1: #ffb4c8;
   --blob-2: #b9a8ff;

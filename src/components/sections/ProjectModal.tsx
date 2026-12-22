@@ -108,7 +108,7 @@ export function ProjectModal({
                   href={project.demo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-5 py-2.5 text-sm font-medium text-white"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-5 py-2.5 text-sm font-medium text-[var(--color-on-accent)]"
                 >
                   Live demo
                   <ExternalLink size={15} />

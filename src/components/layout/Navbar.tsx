@@ -148,7 +148,7 @@ export function Navbar() {
             <a
               href={PROFILE.resumeUrl}
               download
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-4 py-2.5 text-sm font-medium text-white shadow-[0_0_24px_-8px_var(--color-electric)] transition-shadow hover:shadow-[0_0_32px_-6px_var(--color-electric)]"
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-4 py-2.5 text-sm font-medium text-[var(--color-on-accent)] shadow-[0_0_24px_-8px_var(--color-electric)] transition-shadow hover:shadow-[0_0_32px_-6px_var(--color-electric)]"
             >
               <Download size={15} />
               Resume
@@ -234,7 +234,7 @@ export function Navbar() {
                   <a
                     href={PROFILE.resumeUrl}
                     download
-                    className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-4 py-2.5 text-sm font-medium text-white"
+                    className="ml-auto inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-4 py-2.5 text-sm font-medium text-[var(--color-on-accent)]"
                   >
                     <Download size={15} />
                     Resume

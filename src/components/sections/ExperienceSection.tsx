@@ -39,7 +39,7 @@ const MILESTONES: {
   })),
   {
     icon: Users,
-    title: "Open to Software Developer roles",
+    title: "Open to Software Developer & AI Automation roles",
     org: "Currently searching",
     date: "Now",
     detail:

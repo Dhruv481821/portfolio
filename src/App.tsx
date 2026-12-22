@@ -80,7 +80,7 @@ function App() {
         <CursorGlow />
         <a
           href="#home"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded-full focus:bg-[var(--color-electric)] focus:px-4 focus:py-2 focus:text-white"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded-full focus:bg-[var(--color-electric)] focus:px-4 focus:py-2 focus:text-[var(--color-on-accent)]"
         >
           Skip to content
         </a>

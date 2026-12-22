@@ -59,7 +59,7 @@ export function ServicesSection() {
               href={`https://wa.me/918307555327?text=${encodeURIComponent("Hi Dhruv, I'd like a website/app built. Can we talk?")}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-6 py-3 text-sm font-medium text-[var(--color-on-accent)] transition-opacity hover:opacity-90"
             >
               Chat on WhatsApp
             </a>

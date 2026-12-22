@@ -132,7 +132,7 @@ export function SqlPlaygroundSection() {
                 <button
                   onClick={() => void run()}
                   disabled={isRunning || !sql.trim()}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-4 py-2 text-sm font-medium text-[var(--color-on-accent)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isRunning ? <LoaderCircle size={15} className="animate-spin" /> : <Play size={15} fill="currentColor" />}
                   {phase === "booting" ? "Starting engine…" : isRunning ? "Running…" : "Run query"}

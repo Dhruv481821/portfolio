@@ -29,7 +29,7 @@ export function BlogSection() {
               className={cn(
                 "rounded-full px-4 py-2 text-sm font-medium transition-colors",
                 activeTag === tag
-                  ? "bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] text-white"
+                  ? "bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] text-[var(--color-on-accent)]"
                   : "glass text-[var(--color-muted)] hover:text-[var(--color-text)]"
               )}
             >
