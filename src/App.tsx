@@ -40,6 +40,11 @@ const GitHubSection = lazy(() =>
 const ServicesSection = lazy(() =>
   import("@/components/sections/ServicesSection").then((m) => ({ default: m.ServicesSection }))
 );
+const TestimonialsSection = lazy(() =>
+  import("@/components/sections/TestimonialsSection").then((m) => ({
+    default: m.TestimonialsSection,
+  }))
+);
 const ContactSection = lazy(() =>
   import("@/components/sections/ContactSection").then((m) => ({ default: m.ContactSection }))
 );
@@ -101,8 +106,9 @@ function App() {
           <Suspense fallback={<SectionFallback />}>
             <ServicesSection />
           </Suspense>
-          {/* Testimonials are hidden until real client quotes exist: restore the lazy
-              import of TestimonialsSection and render it here, after Services. */}
+          <Suspense fallback={<SectionFallback />}>
+            <TestimonialsSection />
+          </Suspense>
           {/* Blog is hidden until real posts exist: restore the lazy import of BlogSection,
               render it before Contact, and re-add the "Blog" link in constants/navigation.ts. */}
           <Suspense fallback={<SectionFallback />}>

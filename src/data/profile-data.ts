@@ -175,23 +175,14 @@ export const SERVICES: Service[] = [
   },
 ];
 
-// Placeholder — replace once you have real testimonials from mentors, teammates, or hackathon collaborators.
+// Real client feedback only, published with the client's consent. Never add invented quotes.
 export const TESTIMONIALS: Testimonial[] = [
   {
-    id: "t1",
-    name: "Add a teammate or mentor",
-    role: "Role · Organization",
+    id: "seema-enterprises",
+    name: "Seema Sharma",
+    role: "Client · Seema Enterprises",
     quote:
-      "This is placeholder testimonial content. Swap in a real quote from someone you've worked with once you have one.",
-    avatar: "/testimonials/placeholder-1.svg",
-  },
-  {
-    id: "t2",
-    name: "Add a hackathon collaborator",
-    role: "Role · Organization",
-    quote:
-      "This is placeholder testimonial content. Swap in a real quote from someone you've worked with once you have one.",
-    avatar: "/testimonials/placeholder-2.svg",
+      "Website dikhne mein bhi achi hai aur kaam bhi bahut ache se kar rahi hai. Hum bahut khush hain.",
   },
 ];
 
