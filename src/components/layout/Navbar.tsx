@@ -68,7 +68,15 @@ export function Navbar() {
             }}
             className="font-[var(--font-display)] text-lg font-semibold tracking-tight"
           >
-            <span className="gradient-text">DS</span>
+            <span className="inline-flex items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-[var(--color-electric)] font-serif text-[15px] font-bold tracking-tight text-[var(--color-on-accent)]"
+              >
+                DS
+              </span>
+              <span className="hidden text-sm font-semibold xl:inline">Dhruv Sharma</span>
+            </span>
             <span className="sr-only">{PROFILE.name} — Home</span>
           </a>
 
