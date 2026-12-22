@@ -9,7 +9,6 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Education", href: "#education" },
   { label: "Certificates", href: "#certificates" },
   { label: "GitHub", href: "#github" },
-  { label: "Blog", href: "#blog" },
   { label: "Contact", href: "#contact" },
 ];
 

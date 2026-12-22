@@ -3,6 +3,7 @@ import { Component, Layout, Plug, Server, Smartphone, Zap } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GlassCard } from "@/components/ui/GlassCard";
 import { SERVICES } from "@/data/profile-data";
+import { PROFILE } from "@/constants/profile";
 import { fadeUp, staggerContainer, viewportOnce } from "@/animations/variants";
 
 const ICONS: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
@@ -21,7 +22,7 @@ export function ServicesSection() {
         <SectionHeading
           eyebrow="Services"
           title="What I can help you build"
-          description="Focused on front-end delivery, with growing backend fundamentals to back it up."
+          description="Through Dodo, my freelance studio, I build websites, web apps, and AI automations for small businesses, from first draft to deployment and ongoing changes."
         />
 
         <motion.div
@@ -48,6 +49,28 @@ export function ServicesSection() {
             );
           })}
         </motion.div>
+
+        <div className="mt-12 flex flex-col items-center gap-4 text-center">
+          <p className="text-[var(--color-muted)]">
+            Have a business that needs a website or app? Tell me what you need and I'll reply with a scoped quote.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={`https://wa.me/918307555327?text=${encodeURIComponent("Hi Dhruv, I'd like a website/app built. Can we talk?")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[var(--color-electric)] to-[var(--color-purple)] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            >
+              Chat on WhatsApp
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}?subject=${encodeURIComponent("Project enquiry")}`}
+              className="inline-flex items-center gap-2 rounded-full glass px-6 py-3 text-sm font-medium"
+            >
+              Email me
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   );

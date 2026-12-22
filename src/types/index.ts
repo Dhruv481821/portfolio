@@ -74,6 +74,8 @@ export interface Achievement {
   org: string;
   date: string;
   detail: string;
+  /** Optional certificate PDF in /public, shown as a "View certificate" link. */
+  fileUrl?: string;
 }
 
 export interface Service {

@@ -81,7 +81,7 @@ export function ContactSection() {
         <SectionHeading
           eyebrow="Contact"
           title="Let's build something together"
-          description="Open to Software Developer Internship opportunities — reach out and I'll get back to you."
+          description="Open to Software Developer roles and freelance projects. Reach out and I'll get back to you."
         />
 
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">

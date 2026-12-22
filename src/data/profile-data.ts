@@ -7,6 +7,7 @@ import type {
   Service,
   Testimonial,
 } from "@/types";
+import { PROJECTS } from "@/data/projects";
 
 export const EDUCATION: EducationItem[] = [
   {
@@ -110,6 +111,7 @@ export const ACHIEVEMENTS: Achievement[] = [
     org: "Deenbandhu Chhotu Ram University of Science and Technology (DCRUST), Murthal",
     date: "April 2026",
     detail: "Competed as part of Team CodeRed in a university-organized hackathon.",
+    fileUrl: "/certificates/hackrust-1-0.pdf",
   },
 ];
 
@@ -221,7 +223,11 @@ export const BLOG_POSTS: BlogPost[] = [
 
 export const STATS = [
   { label: "Years Learning", value: 3, suffix: "+" },
-  { label: "Projects Built", value: 3, suffix: "" },
-  { label: "Certificates", value: 2, suffix: "" },
-  { label: "Coursework Areas", value: 5, suffix: "" },
+  { label: "Projects Built", value: PROJECTS.length, suffix: "" },
+  { label: "Certificates", value: CERTIFICATES.length, suffix: "" },
+  {
+    label: "Client Projects",
+    value: PROJECTS.filter((p) => p.category === "Client Work").length,
+    suffix: "",
+  },
 ];
