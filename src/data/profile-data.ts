@@ -182,7 +182,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Seema Sharma",
     role: "Client · Seema Enterprises",
     quote:
-      "Website dikhne mein bhi achi hai aur kaam bhi bahut ache se kar rahi hai. Hum bahut khush hain.",
+      "The website looks great and works really well, and its response time is very good too. We are very happy, and in future we will give our developer work to Dhruv.",
   },
 ];
 

@@ -246,13 +246,13 @@ export const PROJECTS: Project[] = [
     problem:
       "Small businesses that want a real website or web app usually have to choose between expensive agencies and freelancers who disappear after the first draft, with no direct line to the person actually building the product.",
     solution:
-      "Started Dodo as a one-person studio to offer custom websites, apps, and software directly to clients — design, build, and ongoing maintenance handled by me, with direct contact and quotes scoped to what the client actually needs rather than a fixed package. The studio site itself is a real production app: inquiries are validated server-side and saved to a Supabase/Postgres database (rate-limited, with a honeypot field and same-origin checks), and the Work section only shows real screenshots of real projects — no invented clients, testimonials, or stats.",
+      "Started Dodo as a one-person studio that designs, builds and maintains websites and apps directly for clients. The studio site was redesigned around an animated dodo mascot and a scroll-driven work gallery, so a visitor meets the brand and sees real work before reaching the inquiry form.",
     features: [
-      "Server-validated inquiry form backed by Supabase/Postgres, with per-IP rate limiting and spam protection — not a fake 'message sent' confirmation.",
-      "Brand, contact details, and social links are fully configurable through environment variables, so the same codebase can be re-themed for a different studio name without code changes.",
-      "WhatsApp and email contact options open with a prefilled draft message rather than silently submitting anything on the visitor's behalf.",
+      "Interactive hero portrait whose eyes follow the pointer, with motion switched off for visitors who prefer reduced motion.",
+      "Scroll-driven 3D gallery of selected work, plus a dedicated page for each project.",
+      "Validated project inquiry form that sends through EmailJS, with WhatsApp and email drafts as a fallback.",
     ],
-    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Vercel"],
+    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "EmailJS", "Vercel"],
     demo: "https://dodo-agency-website.vercel.app",
     featured: true,
   },

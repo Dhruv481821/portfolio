@@ -25,12 +25,13 @@ export function TestimonialsSection() {
             <motion.figure key={t.id} variants={fadeUp}>
               <GlassCard hover={false} className="h-full">
                 <Quote size={22} aria-hidden="true" className="text-[var(--color-electric)]" />
-                <blockquote lang="hi-Latn" className="mt-4 text-lg leading-relaxed">
+                <blockquote className="mt-4 text-lg leading-relaxed">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <figcaption className="mt-5">
                   <p className="text-sm font-medium">{t.name}</p>
                   <p className="text-xs text-[var(--color-muted)]">{t.role}</p>
+                  <p className="text-xs text-[var(--color-muted)]">Translated from Hindi</p>
                 </figcaption>
               </GlassCard>
             </motion.figure>
