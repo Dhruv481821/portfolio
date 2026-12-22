@@ -22,7 +22,7 @@ export const EDUCATION: EducationItem[] = [
     id: "senior-secondary",
     degree: "Senior Secondary (Class XII)",
     institution: "Higher Secondary Education",
-    duration: "Completed",
+    duration: "Completed 2021",
     detail: "Percentage: 67%",
     coursework: [],
   },

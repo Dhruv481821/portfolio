@@ -15,7 +15,7 @@ export const PROFILE = {
   email: "sharmadhruv2403@gmail.com",
   phone: "+91 8307555327",
   github: "https://github.com/Dhruv481821",
-  linkedin: "https://www.linkedin.com/in/dhurv-sharma-sd/",
+  linkedin: "https://www.linkedin.com/in/dhruv-sharma-sd/",
   leetcode: "https://leetcode.com/u/dhruv__321/",
   resumeUrl: "/resume/Dhruv_Sharma_Resume.pdf", // lives in public/resume/
   yearsLearning: 3,

@@ -19,7 +19,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/Dhruv481821", icon: "github" },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/dhurv-sharma-sd/",
+    href: "https://www.linkedin.com/in/dhruv-sharma-sd/",
     icon: "linkedin",
   },
   {

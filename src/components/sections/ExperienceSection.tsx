@@ -18,7 +18,7 @@ const MILESTONES: {
     icon: Briefcase,
     title: "Freelance Web Developer",
     org: "Dodo Web Studio (self-employed)",
-    date: "Nov 2026 – Present",
+    date: "Jan 2026 – Present",
     detail:
       "Built and handed over the online catalogue for Seema Enterprises, a wholesale business, with WhatsApp ordering and an admin area, and I keep making changes as the client asks.",
   },
